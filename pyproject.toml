@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,9 +8,27 @@ version = "0.2.1"
 description = "Offline checks for telecom Component manifests (ODA Canvas Component resource): unknown fields, required fields, types, service consistency."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md"]
+keywords = ["kubernetes", "yaml", "lint", "oda", "component", "telecom", "sarif"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
 authors = [{ name = "Jihed Ben Arfa" }]
 dependencies = ["pyyaml>=6"]
+
+[project.urls]
+Homepage = "https://github.com/jihedbfr-art/component-manifest-lint"
+Documentation = "https://github.com/jihedbfr-art/component-manifest-lint/tree/main/docs"
+Changelog = "https://github.com/jihedbfr-art/component-manifest-lint/blob/main/CHANGELOG.md"
+Issues = "https://github.com/jihedbfr-art/component-manifest-lint/issues"
 
 [project.scripts]
 component-manifest-lint = "component_manifest_lint.cli:main"

@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/jihedailabs-logo.svg" alt="JihedAiLabs" width="120" height="120">
+  <img src="https://raw.githubusercontent.com/jihedbfr-art/component-manifest-lint/main/assets/jihedailabs-logo.svg" alt="JihedAiLabs" width="120" height="120">
 </p>
 
 # component-manifest-lint
 
-[Version française](README.fr.md)
+[Version française](https://github.com/jihedbfr-art/component-manifest-lint/blob/main/README.fr.md)
 
 Check a telecom component manifest (the Kubernetes `Component` resource of the Open Digital Architecture Canvas) before it reaches a cluster: unknown or misspelled fields, missing required fields, wrong types, and mismatches between the manifest and its own services. Offline, one dependency (PyYAML), no AI.
 
@@ -25,9 +25,26 @@ pip install pyyaml
 PYTHONPATH=src python -m component_manifest_lint fixtures/order-desk.weak.yaml
 ```
 
-Or `pip install .` and run `component-manifest-lint FILE [FILE ...]`. Several documents per file are fine; only `kind: Component` documents are checked (findings in a multi-component file carry the document number, `file#N`), and the Services in the same file are used for the cross-checks. A null value counts as absent, since the cluster prunes nulls. Duplicate keys in a mapping are refused. A Helm template must be rendered first (`helm template`): the tool refuses files that still contain `{{`.
+Or `pip install .` in the clone (or `pip install "git+https://github.com/jihedbfr-art/component-manifest-lint.git"` without one) and run `component-manifest-lint PATH [PATH ...]`. No package has been published to a package index yet. Several documents per file are fine; only `kind: Component` documents are checked (findings in a multi-component file carry the document number, `file#N`), and the Services in the same file are used for the cross-checks. A null value counts as absent, since the cluster prunes nulls. Duplicate keys in a mapping are refused. A Helm template must be rendered first (`helm template`): the tool refuses files that still contain `{{`.
 
 Options: `--lang en|fr` (findings and report labels; read and parse errors stay in English), `--format text|json|md|sarif`, `--fail-on error|warn|never` (default `error`). Exit codes: `0` when no finding reaches the `--fail-on` level, `1` otherwise, `2` for an unreadable or invalid file.
+
+## Several files and pre-commit
+
+The command takes several paths. A directory is walked for `*.yaml` and `*.yml`, a quoted pattern such as `'deploy/**/*.yaml'` is expanded by the tool, and `--exclude PATTERN` (repeatable) leaves files out. Files are processed in path order. A file met while walking a directory that cannot be read or parsed is skipped with a warning on stderr, so name it explicitly when it must be checked: it then fails with exit 2. A run that ends up reading nothing also exits 2.
+
+As a [pre-commit](https://pre-commit.com) hook, an example to copy into your own `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/jihedbfr-art/component-manifest-lint
+    rev: COMMIT_SHA
+    hooks:
+      - id: component-manifest-lint
+        files: ^deploy/components/
+```
+
+Replace `COMMIT_SHA` with the commit (or release tag) you want to pin. Set `files:` to where your manifests live: without it the hook receives every YAML file, and an unrendered Helm template fails it.
 
 ## SARIF output
 
@@ -79,7 +96,7 @@ References (accessed 2026-10-18): [GitHub SARIF upload documentation](https://do
 | M010 | warn | consistency | an API name appears twice in one function section |
 | M011 | info | judgement | a specification URL points at `master`, `main` or `HEAD` instead of a commit or tag |
 
-The evidence behind each rule, and the commit the schema was taken from, is in [docs/evidence.md](docs/evidence.md).
+The evidence behind each rule, and the commit the schema was taken from, is in [docs/evidence.md](https://github.com/jihedbfr-art/component-manifest-lint/blob/main/docs/evidence.md).
 
 ## Limits
 
@@ -94,9 +111,9 @@ The evidence behind each rule, and the commit the schema was taken from, is in [
 python -m unittest discover -s tests
 ```
 
-44 tests. Fixtures are invented manifests in `fixtures/`.
+50 tests. Fixtures are invented manifests in `fixtures/`.
 
-Mutation counts, the fixed seed and minimized crash inputs are documented in [mutation checks](docs/mutation-testing.md).
+Mutation counts, the fixed seed and minimized crash inputs are documented in [mutation checks](https://github.com/jihedbfr-art/component-manifest-lint/blob/main/docs/mutation-testing.md).
 
 ## Study path
 
@@ -104,15 +121,15 @@ The ideas behind these checks are explained, with sources and exercises, in the 
 
 ## Licence and contact
 
-Code: [Apache License 2.0](LICENSE). Advanced features can be discussed on request: see [COMMERCIAL.md](COMMERCIAL.md).
+Code: [Apache License 2.0](https://github.com/jihedbfr-art/component-manifest-lint/blob/main/LICENSE). Advanced features can be discussed on request: see [COMMERCIAL.md](https://github.com/jihedbfr-art/component-manifest-lint/blob/main/COMMERCIAL.md).
 
 ## Distribution checks
 
-[Distribution checks](DISTRIBUTION.md) — Build and verify the source archive and wheel, then exercise the installed commands outside the checkout.
+[Distribution checks](https://github.com/jihedbfr-art/component-manifest-lint/blob/main/DISTRIBUTION.md) — Build and verify the source archive and wheel, then exercise the installed commands outside the checkout.
 
 ---
 
 <p align="center">
-  <img src="assets/jihedailabs-logo.svg" alt="JihedAiLabs" width="80" height="80"><br>
+  <img src="https://raw.githubusercontent.com/jihedbfr-art/component-manifest-lint/main/assets/jihedailabs-logo.svg" alt="JihedAiLabs" width="80" height="80"><br>
   <sub>Built and maintained under <b>JihedAiLabs</b>.</sub>
 </p>

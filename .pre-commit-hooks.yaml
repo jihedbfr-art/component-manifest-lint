@@ -1,0 +1,7 @@
+- id: component-manifest-lint
+  name: component-manifest-lint
+  description: Offline checks for Component manifests.
+  entry: component-manifest-lint
+  language: python
+  types: [yaml]
+  pass_filenames: true

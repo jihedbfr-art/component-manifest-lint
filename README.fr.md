@@ -25,9 +25,26 @@ pip install pyyaml
 PYTHONPATH=src python -m component_manifest_lint --lang fr fixtures/order-desk.weak.yaml
 ```
 
-Ou `pip install .` puis `component-manifest-lint FICHIER [FICHIER ...]`. Plusieurs documents par fichier sont acceptés ; seuls les documents `kind: Component` sont contrôlés (dans un fichier à plusieurs composants, les constats portent le numéro du document, `fichier#N`), et les Services du même fichier servent aux recoupements. Une valeur nulle compte comme absente, puisque le cluster élague les nulls. Les clés dupliquées dans un mapping sont refusées. Un modèle Helm doit d'abord être rendu (`helm template`) : l'outil refuse les fichiers qui contiennent encore `{{`.
+Ou `pip install .` dans le clone (ou `pip install "git+https://github.com/jihedbfr-art/component-manifest-lint.git"` sans clone), puis `component-manifest-lint CHEMIN [CHEMIN ...]`. Aucun paquet n'est encore publié sur un index de paquets. Plusieurs documents par fichier sont acceptés ; seuls les documents `kind: Component` sont contrôlés (dans un fichier à plusieurs composants, les constats portent le numéro du document, `fichier#N`), et les Services du même fichier servent aux recoupements. Une valeur nulle compte comme absente, puisque le cluster élague les nulls. Les clés dupliquées dans un mapping sont refusées. Un modèle Helm doit d'abord être rendu (`helm template`) : l'outil refuse les fichiers qui contiennent encore `{{`.
 
 Options : `--lang en|fr` (constats et libellés du rapport ; les erreurs de lecture et d'analyse restent en anglais), `--format text|json|md|sarif`, `--fail-on error|warn|never` (défaut `error`). Codes de sortie : `0` quand aucun constat n'atteint le niveau `--fail-on`, `1` sinon, `2` pour un fichier illisible ou invalide.
+
+## Plusieurs fichiers et pre-commit
+
+La commande accepte plusieurs chemins. Un dossier est parcouru à la recherche de `*.yaml` et `*.yml`, un motif entre guillemets comme `'deploy/**/*.yaml'` est développé par l'outil, et `--exclude MOTIF` (répétable) écarte des fichiers. Les fichiers sont traités dans l'ordre des chemins. Un fichier rencontré en parcourant un dossier et qui ne peut pas être lu ou analysé est ignoré avec un avertissement sur stderr : citez-le explicitement s'il doit être contrôlé, il échoue alors avec le code 2. Une exécution qui n'a rien lu sort aussi avec le code 2.
+
+En hook [pre-commit](https://pre-commit.com), un exemple à copier dans votre propre `.pre-commit-config.yaml` :
+
+```yaml
+repos:
+  - repo: https://github.com/jihedbfr-art/component-manifest-lint
+    rev: COMMIT_SHA
+    hooks:
+      - id: component-manifest-lint
+        files: ^deploy/components/
+```
+
+Remplacez `COMMIT_SHA` par le commit (ou le tag de version) à fixer. Réglez `files:` sur l'emplacement de vos manifestes : sans cela le hook reçoit tous les fichiers YAML, et un modèle Helm non rendu le fait échouer.
 
 ## Sortie SARIF
 
@@ -94,7 +111,7 @@ Les preuves de chaque règle, et le commit d'où le schéma a été tiré, sont 
 python -m unittest discover -s tests
 ```
 
-44 tests. Les jeux d'essai sont des manifestes inventés dans `fixtures/`.
+50 tests. Les jeux d'essai sont des manifestes inventés dans `fixtures/`.
 
 Le nombre de mutations, la graine fixe et les entrées minimales de plantage figurent dans les [contrôles par mutations](docs/mutation-testing.fr.md).
 

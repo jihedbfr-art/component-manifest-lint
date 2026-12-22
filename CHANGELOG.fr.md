@@ -2,6 +2,12 @@
 
 [English version](CHANGELOG.md)
 
+## Non publié
+
+- Les dossiers et les motifs sont acceptés, avec `--exclude`. Une exécution qui ne lit rien sort avec le code 2.
+- `.pre-commit-hooks.yaml` définit le hook `component-manifest-lint`. Le hook n'a pas été essayé avec pre-commit lui-même. 50 tests.
+- Empaquetage : README, expression de licence, classifiers, mots-clés et liens du projet dans les métadonnées ; la distribution source n'embarque plus `tests/`, qui ont besoin des fixtures du dépôt.
+
 ## 0.2.1
 
 Correction du TypeError non géré sur les clés YAML de type liste ou dictionnaire : elles produisent désormais une erreur de lecture lisible et le code 2. Ajout de deux tests en processus séparés et d'une campagne de 3 000 mutations à graine fixe, avec maintien de la limite de 30 secondes. Voir les [contrôles par mutations](docs/mutation-testing.fr.md).

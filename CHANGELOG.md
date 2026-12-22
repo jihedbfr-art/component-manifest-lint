@@ -1,6 +1,12 @@
 # Changelog
 
-[Version française](CHANGELOG.fr.md)
+[Version franÃ§aise](CHANGELOG.fr.md)
+
+## Unreleased
+
+- Directories and glob patterns are accepted, with `--exclude`. A run that reads nothing exits 2.
+- `.pre-commit-hooks.yaml` defines the `component-manifest-lint` hook. The hook was not run with pre-commit itself. 50 tests.
+- Packaging: README, licence expression, classifiers, keywords and project links in the metadata; the source distribution no longer ships `tests/`, which need the fixtures of the repository.
 
 ## 0.2.1
 
