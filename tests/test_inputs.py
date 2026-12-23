@@ -4,12 +4,15 @@ import io
 import json
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 import unittest
 
-from component_manifest_lint.cli import main
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from component_manifest_lint.cli import main  # noqa: E402
+
 WEAK = ROOT / "fixtures" / "order-desk.weak.yaml"
 
 
